@@ -1,4 +1,3 @@
-
 package advancedooppractical;
 
 // The Doctor class inherits common attributes from the Person class.
@@ -50,18 +49,24 @@ public class Doctor extends Person {
         }
     }
 
-    // Prints a description containing the doctor's personal and professional details.
-    public void printDoctorDetails() {
+    // Overrides the built-in toString() method to return doctor details.
+    @Override
+    public String toString() {
 
-        // Determines the doctor's ranking before displaying the details.
+        // Determines the doctor's professional ranking.
         determineRanking();
 
-        // Displays the doctor's information.
-        System.out.println("DOCTOR DETAILS");
-        System.out.println("Height: " + height);
-        System.out.println("Hair colour: " + hairColour);
-        System.out.println("18 or older: " + isAdult);
-        System.out.println("Years of experience: " + yearsExperience);
-        System.out.println("Doctor ranking: " + ranking);
+        // Returns a formatted description of the doctor object.
+        return "DOCTOR DETAILS\n"
+                + "Height: " + height + "\n"
+                + "Hair colour: " + hairColour + "\n"
+                + "18 or older: " + isAdult + "\n"
+                + "Years of experience: " + yearsExperience + "\n"
+                + "Doctor ranking: " + ranking;
+    }
+
+    // Prints the doctor details using the overridden toString() method.
+    public void printDoctorDetails() {
+        System.out.println(toString());
     }
 }
