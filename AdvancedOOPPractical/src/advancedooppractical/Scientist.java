@@ -1,4 +1,3 @@
-
 package advancedooppractical;
 
 // Scientist inherits attributes and methods from the Person class.
@@ -22,48 +21,43 @@ public class Scientist extends Person {
     // Determines the type of scientist based on their lab coat colour.
     public void determineScientistType() {
 
-        // Checks whether the lab coat is green.
+        // Checks the lab coat colour to determine the scientist's profession.
         if (labCoatColour.equalsIgnoreCase("Green")) {
             scientistType = "Biologist";
-
-        // Checks whether the lab coat is purple.
         } else if (labCoatColour.equalsIgnoreCase("Purple")) {
             scientistType = "Physicist";
-
-        // Checks whether the lab coat is white.
         } else if (labCoatColour.equalsIgnoreCase("White")) {
             scientistType = "Pharmacist";
-
-        // Checks whether the lab coat is blue.
         } else if (labCoatColour.equalsIgnoreCase("Blue")) {
             scientistType = "Climatologist";
-
-        // Checks whether the lab coat is yellow.
         } else if (labCoatColour.equalsIgnoreCase("Yellow")) {
             scientistType = "Geneticist";
-
-        // Checks whether the lab coat is red.
         } else if (labCoatColour.equalsIgnoreCase("Red")) {
             scientistType = "Zoologist";
-
-        // Assigns an unknown type if the colour is not recognised.
         } else {
+            // Assigns an unknown type if the colour is not recognised.
             scientistType = "Unknown scientist";
         }
     }
 
-    // Prints a description containing the scientist's details.
-    public void printScientistDetails() {
+    // Overrides the built-in toString() method to return scientist details.
+    @Override
+    public String toString() {
 
-        // Determines the scientist's profession before displaying details.
+        // Determines the scientist's profession before returning details.
         determineScientistType();
 
-        // Displays the scientist's information.
-        System.out.println("SCIENTIST DETAILS");
-        System.out.println("Height: " + height);
-        System.out.println("Hair colour: " + hairColour);
-        System.out.println("18 or older: " + isAdult);
-        System.out.println("Lab coat colour: " + labCoatColour);
-        System.out.println("Scientist type: " + scientistType);
+        // Returns a formatted description of the scientist object.
+        return "SCIENTIST DETAILS\n"
+                + "Height: " + height + "\n"
+                + "Hair colour: " + hairColour + "\n"
+                + "18 or older: " + isAdult + "\n"
+                + "Lab coat colour: " + labCoatColour + "\n"
+                + "Scientist type: " + scientistType;
+    }
+
+    // Prints the scientist details using the overridden toString() method.
+    public void printScientistDetails() {
+        System.out.println(toString());
     }
 }
